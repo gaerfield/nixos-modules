@@ -14,7 +14,11 @@ in {
 
   config = mkIf cfg.enable {
     virtualisation = {
-      containers.registries.settings.registry = [ { location = "docker.io"; } ];
+      containers.registries.settings = { 
+        registry = [ { location = "docker.io"; } ];
+        unqualified-search-registries = [ "docker.io" ];
+        short-name-mode = "enforcing";
+      };
 
       podman = {
         enable = true;
